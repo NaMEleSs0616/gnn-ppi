@@ -1,0 +1,40 @@
+data:
+  iid_path: data/iid_sample.csv
+  tissue: null
+
+column_map:
+  protein1: "Symbol1"
+  protein2: "Symbol2"
+  score: "IIDScore"
+
+column_map_fallbacks:
+  - protein1: "UniprotID1"
+    protein2: "UniprotID2"
+    score: "IIDScore"
+  - protein1: "protein1"
+    protein2: "protein2"
+    score: "score"
+
+model:
+  hidden_dim: 128
+  num_layers: 3
+
+spatial_mask:
+  enabled: true
+  hidden_dim: 64
+  temperature: 1.0
+  l1_lambda: 0.001
+  threshold: 0.5
+
+search:
+  source: P1
+  target: P5
+  kappa: 1.0
+
+training:
+  enabled: true
+  epochs: 100
+  lr: 0.001
+  pos_threshold: 0.7
+  neg_ratio: 3
+  checkpoint_dir: "checkpoints/"
